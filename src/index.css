@@ -1,0 +1,287 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+@import "leaflet/dist/leaflet.css";
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    --surface-canvas: #F8FAFC;
+    --surface-card: #FFFFFF;
+    --accent-emerald: #059669;
+    --accent-navy: #0B1221;
+  }
+
+  .dark {
+    --surface-canvas: #060A13;
+    --surface-card: #0E1626;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: var(--surface-canvas);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle architectural cartography background grid */
+.guzor-topo-grid {
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.dark .guzor-topo-grid {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+/* Soft radial ambient wash behind hero */
+.guzor-hero-aura {
+  background:
+    radial-gradient(60% 55% at 18% 12%, rgba(16, 185, 129, 0.14) 0%, transparent 65%),
+    radial-gradient(45% 45% at 88% 20%, rgba(37, 99, 235, 0.11) 0%, transparent 65%);
+}
+
+.dark .guzor-hero-aura {
+  background:
+    radial-gradient(60% 55% at 18% 12%, rgba(16, 185, 129, 0.18) 0%, transparent 65%),
+    radial-gradient(45% 45% at 88% 20%, rgba(59, 130, 246, 0.14) 0%, transparent 65%);
+}
+
+/* Mouse-tracking spotlight sheen on interactive cards (transform/opacity only) */
+.spotlight-surface {
+  position: relative;
+  overflow: hidden;
+}
+
+.spotlight-surface::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    420px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(16, 185, 129, 0.11),
+    transparent 60%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 280ms cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 1;
+}
+
+.spotlight-surface:hover::before {
+  opacity: 1;
+}
+
+/* Animated button sheen sweep */
+.btn-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-sheen::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 80%
+  );
+  transform: skewX(-18deg);
+  pointer-events: none;
+  transition: transform 650ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-sheen:hover::after {
+  transform: translateX(380%) skewX(-18deg);
+}
+
+@keyframes pinPulse {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-7px) scale(1.04);
+  }
+}
+
+@keyframes rippleExpand {
+  0% {
+    transform: scale(0.55);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(2.25);
+    opacity: 0;
+  }
+}
+
+@keyframes routeDraw {
+  0% {
+    stroke-dashoffset: 600;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes routeDashDrift {
+  0% {
+    stroke-dashoffset: 48;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes slowDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(18px, -14px, 0) scale(1.05);
+  }
+}
+
+@keyframes floatSubtle {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes assistantRing {
+  0% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+  75%, 100% {
+    transform: scale(1.28);
+    opacity: 0;
+  }
+}
+
+.animate-pin-bounce {
+  animation: pinPulse 1.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-ripple {
+  animation: rippleExpand 2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-ripple-delayed {
+  animation: rippleExpand 2s cubic-bezier(0.16, 1, 0.3, 1) 0.7s infinite;
+}
+
+.animate-route-draw {
+  stroke-dasharray: 600;
+  stroke-dashoffset: 600;
+  animation: routeDraw 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-route-drift {
+  animation: routeDashDrift 2.4s linear infinite;
+}
+
+.animate-slow-drift {
+  animation: slowDrift 14s ease-in-out infinite;
+}
+
+.animate-float-subtle {
+  animation: floatSubtle 4.2s ease-in-out infinite;
+}
+
+.animate-assistant-ring {
+  animation: assistantRing 2.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.45);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.65);
+}
+
+/* Custom Leaflet container & marker styling */
+.leaflet-container {
+  font-family: var(--font-body);
+  z-index: 1;
+}
+
+.guzor-custom-marker {
+  background: transparent;
+  border: none;
+}
+
+.leaflet-map-3d-tilt .leaflet-map-pane {
+  transform: perspective(1200px) rotateX(18deg) scale(1.04);
+  transform-origin: center 65%;
+  transition: transform 350ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-pin-bounce,
+  .animate-ripple,
+  .animate-ripple-delayed,
+  .animate-route-draw,
+  .animate-route-drift,
+  .animate-slow-drift,
+  .animate-float-subtle,
+  .animate-assistant-ring {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+  .btn-sheen::after,
+  .spotlight-surface::before {
+    display: none;
+  }
+  .leaflet-map-3d-tilt .leaflet-map-pane {
+    transform: none;
+  }
+}

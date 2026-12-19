@@ -1,0 +1,291 @@
+{
+  "entities": {
+    "Store": {
+      "title": "Store",
+      "description": "A verified or pending business, shop, pharmacy, cafe, or service in Guzor district.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 140, "pattern": "^[a-z0-9\\-]+$" },
+        "categoryId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "categoryName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "address": { "type": "string", "minLength": 3, "maxLength": 240 },
+        "phone": { "type": "string", "minLength": 5, "maxLength": 40 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "coverImageUrl": { "type": "string", "maxLength": 600 },
+        "services": { "type": "array", "description": "Up to 15 additional services offered" },
+        "status": { "type": "string", "enum": ["approved", "pending", "rejected"] },
+        "verificationStatus": { "type": "string", "enum": ["verified", "pending_review"] },
+        "manualStatus": { "type": "string", "enum": ["auto", "temporarily_closed", "always_open"] },
+        "featured": { "type": "boolean" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "ownerName": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "name",
+        "slug",
+        "categoryId",
+        "categoryName",
+        "address",
+        "phone",
+        "description",
+        "lat",
+        "lng",
+        "coverImageUrl",
+        "services",
+        "status",
+        "verificationStatus",
+        "manualStatus",
+        "featured",
+        "ownerUid",
+        "ownerName",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Business category in Guzor district.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 80, "pattern": "^[a-z0-9_\\-]+$" },
+        "icon": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "description": { "type": "string", "maxLength": 300 },
+        "order": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "slug", "icon", "description", "order", "createdAt", "updatedAt"]
+    },
+    "OpeningHours": {
+      "title": "OpeningHours",
+      "description": "Weekly opening hours schedule, lunch break, holidays, and 24/7 flag for a store.",
+      "type": "object",
+      "properties": {
+        "storeId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "is24_7": { "type": "boolean" },
+        "isUnknown": { "type": "boolean" },
+        "lunchBreakStart": { "type": "string", "maxLength": 10 },
+        "lunchBreakEnd": { "type": "string", "maxLength": 10 },
+        "specialHolidayNote": { "type": "string", "maxLength": 200 },
+        "days": { "type": "object", "description": "Map of monday..sunday day schedules" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["storeId", "is24_7", "isUnknown", "lunchBreakStart", "lunchBreakEnd", "specialHolidayNote", "days", "updatedAt"]
+    },
+    "StoreImage": {
+      "title": "StoreImage",
+      "description": "Gallery image associated with a store.",
+      "type": "object",
+      "properties": {
+        "storeId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "url": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "caption": { "type": "string", "maxLength": 160 },
+        "isPrimary": { "type": "boolean" },
+        "uploadedByUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["storeId", "url", "caption", "isPrimary", "uploadedByUid", "createdAt"]
+    },
+    "StoreRequest": {
+      "title": "StoreRequest",
+      "description": "Submission from a business owner requesting to add their store to GUZOR MAP.",
+      "type": "object",
+      "properties": {
+        "storeName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "ownerName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "phone": { "type": "string", "minLength": 5, "maxLength": 40 },
+        "address": { "type": "string", "minLength": 3, "maxLength": 240 },
+        "categoryId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "categoryName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "workingHoursSummary": { "type": "string", "minLength": 2, "maxLength": 240 },
+        "imageUrl": { "type": "string", "maxLength": 600 },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "description": { "type": "string", "maxLength": 1500 },
+        "submittedByUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "adminNote": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "storeName",
+        "ownerName",
+        "phone",
+        "address",
+        "categoryId",
+        "categoryName",
+        "workingHoursSummary",
+        "imageUrl",
+        "lat",
+        "lng",
+        "description",
+        "submittedByUid",
+        "status",
+        "adminNote",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user profile containing authenticated user identity details.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 180 },
+        "photoURL": { "type": "string", "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "lastLoginAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "photoURL", "createdAt", "lastLoginAt"]
+    },
+    "Favorite": {
+      "title": "Favorite",
+      "description": "User-saved favorite store record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "storeId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "storeId", "createdAt"]
+    },
+    "AdminRole": {
+      "title": "AdminRole",
+      "description": "Role-based access control entry for platform administrators.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 180 },
+        "role": { "type": "string", "enum": ["super_admin", "moderator"] },
+        "active": { "type": "boolean" },
+        "assignedByUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role", "active", "assignedByUid", "createdAt"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Platform announcement or new store opening notice.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "body": { "type": "string", "minLength": 2, "maxLength": 1000 },
+        "storeId": { "type": "string", "maxLength": 128 },
+        "active": { "type": "boolean" },
+        "createdByUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "body", "storeId", "active", "createdByUid", "createdAt"]
+    },
+    "SiteSetting": {
+      "title": "SiteSetting",
+      "description": "Home page hero and featured banner configuration managed by admins.",
+      "type": "object",
+      "properties": {
+        "heroTitle": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "heroSubtitle": { "type": "string", "minLength": 2, "maxLength": 300 },
+        "heroBannerUrl": { "type": "string", "maxLength": 600 },
+        "promoBannerText": { "type": "string", "maxLength": 200 },
+        "promoBannerActive": { "type": "boolean" },
+        "updatedByUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "heroTitle",
+        "heroSubtitle",
+        "heroBannerUrl",
+        "promoBannerText",
+        "promoBannerActive",
+        "updatedByUid",
+        "updatedAt"
+      ]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "User feedback and rating for a store.",
+      "type": "object",
+      "properties": {
+        "storeId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "userName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "rating": { "type": "integer" },
+        "comment": { "type": "string", "minLength": 2, "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["storeId", "userId", "userName", "rating", "comment", "createdAt"]
+    },
+    "ErrorReport": {
+      "title": "ErrorReport",
+      "description": "User-submitted data accuracy or bug report.",
+      "type": "object",
+      "properties": {
+        "storeId": { "type": "string", "maxLength": 128 },
+        "storeName": { "type": "string", "maxLength": 120 },
+        "reporterUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "message": { "type": "string", "minLength": 4, "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["open", "resolved"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["storeId", "storeName", "reporterUid", "message", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/stores/{storeId}": {
+      "schema": { "$ref": "#/entities/Store" },
+      "description": "Stores directory documents"
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Business categories"
+    },
+    "/opening_hours/{storeId}": {
+      "schema": { "$ref": "#/entities/OpeningHours" },
+      "description": "Per-store weekly schedule documents"
+    },
+    "/store_images/{imageId}": {
+      "schema": { "$ref": "#/entities/StoreImage" },
+      "description": "Gallery images for stores"
+    },
+    "/store_requests/{requestId}": {
+      "schema": { "$ref": "#/entities/StoreRequest" },
+      "description": "Owner applications to add new stores"
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private authenticated user profiles"
+    },
+    "/favorites/{favoriteId}": {
+      "schema": { "$ref": "#/entities/Favorite" },
+      "description": "User favorite store links"
+    },
+    "/admin_roles/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRole" },
+      "description": "Admin role assignments"
+    },
+    "/announcements/{announcementId}": {
+      "schema": { "$ref": "#/entities/Announcement" },
+      "description": "Platform announcements"
+    },
+    "/site_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/SiteSetting" },
+      "description": "Home page configuration managed by admins"
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Store reviews by signed-in users"
+    },
+    "/error_reports/{reportId}": {
+      "schema": { "$ref": "#/entities/ErrorReport" },
+      "description": "Inaccuracy and error reports"
+    }
+  }
+}

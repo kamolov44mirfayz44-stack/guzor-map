@@ -1,0 +1,6 @@
+{
+  "name": "GUZOR MAP",
+  "description": "G‘uzor — hammasi bir xaritada! Qashqadaryo viloyati G‘uzor tumanidagi do‘konlar, dorixonalar, kafelar va xizmat ko‘rsatish joylari uchun aqlli xarita va qidiruv platformasi.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
